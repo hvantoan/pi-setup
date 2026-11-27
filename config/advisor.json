@@ -1,6 +1,6 @@
 {
   "alwaysOn": true,
-  "advisorJevTurnGateEveryTurns": 5,
+  "advisorJevTurnGateEveryTurns": 3,
   "advisorOutcomeLogging": false,
   "advisorScoutEnabled": true,
   "showUsageFooter": true,
@@ -8,13 +8,13 @@
   "advisorTrackedFileContent": true,
   "advisorUntrackedContent": true,
   "gateFailureMode": "warn-and-continue",
-  "advisor": "devin/swe-2",
+  "advisor": "9router/dao/claude-opus-5-5",
   "simpleMode": false,
   "contextMaxChars": 200000,
   "advisorModelWhitelist": [],
   "advisorSessionSummary": true,
   "advisorScoutTimeoutMs": 30000,
-  "executor": "9router/ocg/deepseek-v4.1-flash",
+  "executor": "litellm/opencode_go/deepseek-v4.1-flash",
   "advisorEffort": "high",
   "advisorLoopThreshold": 3,
   "advisorDisableSameModel": false,
@@ -24,5 +24,7 @@
   "advisorJevModel": "openrouter/typesafe/jev-1.13",
   "advisorJevFilterEnabled": true,
   "executorEffort": "medium",
-  "advisorJevClassifier": "9router/openrouter/typesafe/jev-1.13"
+  "advisorJevClassifier": "9router/openrouter/typesafe/jev-1.13",
+  "advisorJevFilterOverrideWindow": 3,
+  "advisorFallbackModel": "devin/swe-2.1"
 }

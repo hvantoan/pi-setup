@@ -1,9 +1,12 @@
 {
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.6.1",
   "theme": "light/dark",
   "defaultProvider": "9router",
   "defaultModel": "ocg/deepseek-v4.1-flash",
-  "defaultThinkingLevel": "high",
+  "defaultThinkingLevel": "medium",
+  "defaultTools": [
+    "+codemode"
+  ],
   "defaultProjectTrust": "always",
   "tuiMode": "fullscreen",
   "fullscreenScrollbar": "auto",
@@ -29,13 +32,12 @@
     "npm:@tmustier/pi-session-recap",
     "npm:pi-lens",
     "npm:@99percentpeople/pi-todo",
+    "npm:pi-smart-fetch@0.3.23",
+    "npm:pi-devin-plus",
     "npm:@injaneity/pi-computer-use",
     "npm:pi-impeccable",
-    "npm:pi-smart-fetch@0.3.17",
-    "npm:pi-devin-plus",
-    "npm:pi-antigravity"
+    "npm:pi-provider-litellm"
   ],
-  "showCacheMissNotices": true,
   "thinkingBudgets": {
     "medium": 10240,
     "high": 32768
@@ -209,15 +211,27 @@
     }
   },
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.47.0",
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.88.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
     "{\"source\":\"npm:pi-memory\",\"scope\":\"user\"}": "0.4.2",
     "{\"source\":\"npm:pi-footer\",\"scope\":\"user\"}": "0.5.1",
     "{\"source\":\"npm:pi-model-fallback\",\"scope\":\"user\"}": "0.6.2",
-    "{\"source\":\"npm:pi-advisor-flow\",\"scope\":\"user\"}": "0.14.4",
+    "{\"source\":\"npm:pi-advisor-flow\",\"scope\":\"user\"}": "0.17.0",
     "{\"source\":\"npm:@tmustier/pi-session-recap\",\"scope\":\"user\"}": "0.6.1",
-    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.4.12",
-    "{\"source\":\"npm:pi-impeccable\",\"scope\":\"user\"}": "0.1.0",
-    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.69.3"
-  }
+    "{\"source\":\"npm:pi-lens\",\"scope\":\"user\"}": "4.5.2",
+    "{\"source\":\"npm:@narumitw/pi-usage\",\"scope\":\"user\"}": "0.70.0",
+    "{\"source\":\"npm:pi-impeccable\",\"scope\":\"user\"}": "0.1.0"
+  },
+  "notices": {
+    "cacheMisses": true,
+    "cacheWarming": true,
+    "compactionCosts": true,
+    "reasoningDrops": true
+  },
+  "enabledModels": [
+    "9router/openrouter/qwen/qwen3-embedding-8b",
+    "9router/flash",
+    "devin/swe-2.1",
+    "devin/swe-2-flash"
+  ]
 }
