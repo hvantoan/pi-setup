@@ -2,9 +2,9 @@
 
 # pi-setup
 
-**A portable snapshot of a [`pi`](https://github.com/earendil-works/pi) setup — clone it and rebuild the full set of 21 extensions on a new machine.**
+**A portable snapshot of a [`pi`](https://github.com/earendil-works/pi) setup — clone it and rebuild the full set of 22 extensions on a new machine.**
 
-pi `1.3.0` · Node `24` · macOS · Linux · Windows (Git Bash) · updated 2026-10-07
+pi `1.7.0` · Node `24` · macOS · Linux · Windows (Git Bash) · updated 2026-11-28
 
 **English** · [Tiếng Việt](./README.vi.md)
 
@@ -29,7 +29,7 @@ The mechanism: `settings.json` holds a `packages` array; pi reads it on startup 
 
 ```bash
 # 1) install pi, exact version
-npm i -g @earendil-works/pi-coding-agent@1.3.0
+npm i -g @earendil-works/pi-coding-agent@1.7.0
 
 # 2) clone
 git clone https://github.com/hvantoan/pi-setup.git
@@ -82,7 +82,7 @@ The full Windows sequence:
 ```bash
 # inside Git Bash
 fnm use 24
-npm i -g @earendil-works/pi-coding-agent@1.3.0
+npm i -g @earendil-works/pi-coding-agent@1.7.0
 git clone https://github.com/hvantoan/pi-setup.git && cd pi-setup
 ./scripts/pi-setup-restore.sh --from-config config --scratch --install --verify   # rehearsal
 ./scripts/pi-setup-restore.sh --install --verify                                 # for real
@@ -162,7 +162,7 @@ pi-setup/
 `scripts/pi-setup-backup.sh --config-dir config` reads this file (one glob per line, `#` for comments) and deletes every match after mirroring. That is why re-running the backup never drags `orca-*`/`agentkit-*`/`herdr-*` back into the repo:
 
 ```bash
-./scripts/pi-setup-backup.sh --config-dir config --exclude-file config/.pi-setup-exclude   # → "excluded: 95 files matched .pi-setup-exclude"  (2026-10-07)
+./scripts/pi-setup-backup.sh --config-dir config --exclude-file config/.pi-setup-exclude   # → "excluded: 1900 files matched .pi-setup-exclude"  (2026-11-28)
 ```
 
 > In `--config-dir` mode the exclude file is auto-discovered at `config/.pi-setup-exclude`; passing it explicitly just makes the command self-contained regardless of cwd and discovery order.
@@ -173,7 +173,7 @@ The same file also works for **tarball mode** via `--exclude-file`:
 
 ```bash
 ./scripts/pi-setup-backup.sh -o backups/pi-setup-portable.tar.gz \
-  --exclude-file config/.pi-setup-exclude
+  --exclude-file config/.pi-setup-exclude --skills
 ```
 
 ### A config that deliberately cannot be backed up: `@pi-unipi/notify`
@@ -215,7 +215,7 @@ EXTERNAL_CONFIGS=(
 
 ### `backups/pi-setup-portable.tar.gz`
 
-A ready-made bundle so you don't have to clone and run the backup yourself: **10 files** — `settings.json` (22 packages), `models-store.json`, `advisor.json`, `pi-lens-config.json`, `kitty.conf`, `external-configs.txt`, `extensions/pi-footer.json`, `extensions/pi-footer-cache-tps.ts`, `extensions/compaction-policy.ts`, and `model-fallback/config.json`.
+A ready-made bundle so you don't have to clone and run the backup yourself: the setup files (`settings.json` with 22 packages, `APPEND_SYSTEM.md`, `models-store.json`, `advisor.json`, `model-fallback/config.json`), the custom extensions (`pi-footer.json`, `pi-footer-cache-tps.ts`, `compaction-policy.ts`, `llm-retry.ts`, `ninerouter-jev-classifier.ts`), the personal `skills/` set, and the external configs (`pi-lens-config.json`, `kitty.conf`, `external-configs.txt`).
 
 It is the script's full default bundle, **filtered** through `.pi-setup-exclude` so machine-only material never reaches this public repo:
 
@@ -225,39 +225,40 @@ It is the script's full default bundle, **filtered** through `.pi-setup-exclude`
 | `extensions/agentkit-*` (95 files) | Contains `native-skill-paths.json` + `native-skill-hashes.json` (**absolute paths**, a list of 107 skills) and `hooks/.logs/hook-log.jsonl` (activity log) |
 | `extensions/herdr-agent-state.ts` | herdr-generated (v9) and overwritten on every herdr update |
 
-Restoring this bundle yields the same file set as `config/` — all 21 extensions plus the statusline. It is a snapshot of this machine, so its `settings.json` can differ from `config/settings.json` in keys changed afterwards (e.g. default model, TUI mode). For an unfiltered bundle (keeping machine state) drop `--exclude-file`.
+Restoring this bundle yields the same file set as `config/` — all 22 extensions plus the statusline. It is a snapshot of this machine, so its `settings.json` can differ from `config/settings.json` in keys changed afterwards (e.g. default model, TUI mode). For an unfiltered bundle (keeping machine state) drop `--exclude-file`.
 
 ---
 
-## The 21 extensions in this snapshot
+## The 22 extensions in this snapshot
 
 | # | Package | Version | What it does |
 |---|---|---|---|
-| 1 | `pi-web-access` | 0.31.0 | web search, URL fetch, GitHub repo cloning, PDF reading, YouTube + local video understanding |
-| 2 | `pi-subagents` | 0.71.0 | subagent delegation + scripted multi-agent workflows |
-| 3 | `pi-goal-x` | 0.31.9 | `/goal`: goal planning, durable progress, an auditor that checks completion |
-| 4 | `pi-background-tasks` | 2.6.5 | background shell tasks, read-only delegated agents, attested runs, Fusion workflows |
-| 5 | `pi-model-fallback` | 0.5.0 | switches to a fallback model by **rule** (provider/model + HTTP status 429/5xx) on provider failure; durable state with cooldowns; configured through the `model_fallback_config` tool |
-| 6 | `@narumitw/pi-usage` | 0.61.1 | account usage display + DeepSeek API balance |
+| 1 | `pi-web-access` | 0.48.0 | web search, URL fetch, GitHub repo cloning, PDF reading, YouTube + local video understanding |
+| 2 | `pi-subagents` | 0.90.0 | subagent delegation + scripted multi-agent workflows |
+| 3 | `pi-goal-x` | 0.35.2 | `/goal`: goal planning, durable progress, an auditor that checks completion |
+| 4 | `pi-background-tasks` | 2.6.10 | background shell tasks, read-only delegated agents, attested runs, Fusion workflows |
+| 5 | `pi-model-fallback` | 0.6.2 | switches to a fallback model by **rule** (provider/model + HTTP status 429/5xx) on provider failure; durable state with cooldowns; configured through the `model_fallback_config` tool |
+| 6 | `@narumitw/pi-usage` | 0.70.0 | account usage display + DeepSeek API balance |
 | 7 | `pi-simplify` | 0.2.3 | reviews just-changed code for clarity, consistency, maintainability |
 | 8 | `pi-footer` | 0.5.1 | multi-row, customisable statusline (used by this repo) |
-| 9 | `pi-powerline-footer` | 0.17.2 | powerline-style status bar (currently **off** via `"extensions": []`) |
+| 9 | `pi-powerline-footer` | 0.22.0 | powerline-style status bar (currently **off** via `"extensions": []`) |
 | 10 | `pi-memory` | 0.4.2 | memory + semantic search (qmd) over daily log / long-term / scratchpad |
 | 11 | `pi-worktree` | 1.3.3 | git worktree management, isolated workspaces in one command |
-| 12 | `@99percentpeople/pi-todo` | 1.2.8 | minimal atomic todo: removal by omission, state survives compaction, dependencies, read-only widget |
-| 13 | `@juicesharp/rpiv-ask-user-question` | 2.11.0 | asks you through multiple-choice questionnaires instead of guessing |
-| 14 | `@juicesharp/rpiv-btw` | 2.11.0 | `/btw`: quick one-off question answered by the main model without polluting the conversation |
-| 15 | `pi-smart-fetch` | 0.3.17 **(pinned)** | `web_fetch` with a desktop-browser TLS fingerprint + defuddle content extraction |
-| 16 | `pi-advisor-flow` | 0.8.2 | Executor/Advisor flow: a second opinion from a stronger model, with review gates before planning / after repeated failures / before declaring done |
-| 17 | `@tmustier/pi-session-recap` | 0.5.1 | "while you were away" recap: drafts a short summary when you leave a session and shows it at the end of the transcript / above the editor when you return. Built for many parallel agents |
-| 18 | `pi-lens` | 4.2.1 | LSP diagnostics + navigation, linters/type-checkers, formatter, ast-grep/tree-sitter, `symbol_search`, read-guard, `/lens-map`. In this setup the widget, autoformat and autofix are disabled (see its section) |
+| 12 | `@99percentpeople/pi-todo` | 1.2.9 | minimal atomic todo: removal by omission, state survives compaction, dependencies, read-only widget |
+| 13 | `@juicesharp/rpiv-ask-user-question` | 2.16.0 | asks you through multiple-choice questionnaires instead of guessing |
+| 14 | `@juicesharp/rpiv-btw` | 2.16.0 | `/btw`: quick one-off question answered by the main model without polluting the conversation |
+| 15 | `pi-smart-fetch` | 0.3.23 **(pinned)** | `web_fetch` with a desktop-browser TLS fingerprint + defuddle content extraction |
+| 16 | `pi-advisor-flow` | 0.17.0 | Executor/Advisor flow: a second opinion from a stronger model, with review gates before planning / after repeated failures / before declaring done |
+| 17 | `@tmustier/pi-session-recap` | 0.6.1 | "while you were away" recap: drafts a short summary when you leave a session and shows it at the end of the transcript / above the editor when you return. Built for many parallel agents |
+| 18 | `pi-lens` | 4.5.2 | LSP diagnostics + navigation, linters/type-checkers, formatter, ast-grep/tree-sitter, `symbol_search`, read-guard, `/lens-map`. In this setup the widget, autoformat and autofix are disabled (see its section) |
 | 19 | `@injaneity/pi-computer-use` | 0.5.1 | lets an agent drive desktop apps on macOS, Windows and Linux through the platform accessibility APIs: `find_roots`, `observe_ui`, `search_ui`, `expand_ui`, `inspect_ui`, `act_ui`, `read_text`, `wait_for`. Ships a per-user helper at `~/Applications/pi-computer-use.app`; macOS needs **Accessibility** + **Screen Recording** granted to it, and the one-time setup flow requires an interactive Pi session, so nothing works in `-p` print mode until you grant them |
 | 20 | `pi-impeccable` | 0.1.0 | runs Impeccable skills without blocking the agent |
-| 21 | `@tian.zuo/pi-devin-acp` | 0.5.2 | uses Devin models inside pi over the Agent Client Protocol, with pi as the UI |
+| 21 | `pi-devin-plus` | 0.1.3 | runs Devin / Cognition account models (Opus 5.5, GPT-5.6 Sol, Fable 5, SWE-2…) inside pi, with CLI login, live model catalog and full tool calling |
+| 22 | `pi-provider-litellm` | 4.9.0 | LiteLLM proxy provider: registers LiteLLM-hosted models (`litellm/…`) as a provider |
 
-> Versions are **for reference at snapshot time (2026-10-09)**; the source of truth is `config/settings.json`. Only `pi-smart-fetch` is hard-pinned, the rest float → a new machine pulls the latest. Pin them in `config/settings.json` if you need an exact match.
+> Versions are **for reference at snapshot time (2026-11-28)**; the source of truth is `config/settings.json`. Only `pi-smart-fetch` is hard-pinned, the rest float → a new machine pulls the latest. Pin them in `config/settings.json` if you need an exact match.
 
-Default: `9router/ocg/deepseek-v4.1-flash` (thinking `high`). No `enabledModels` filter is set, so every provider's models are selectable — Devin is back as an ACP client (`@tian.zuo/pi-devin-acp`), not a provider entry in `models.json`.
+Default: `9router/ocg/deepseek-v4.1-flash` (thinking `medium`). `enabledModels` pins four selectable models — `9router/openrouter/qwen/qwen3-embedding-8b`, `9router/flash`, `devin/swe-2.1`, `devin/swe-2-flash` — and Devin reaches pi through the `pi-devin-plus` provider extension rather than an entry in `models.json`.
 Compaction has two knobs. **When** to compact is decided by `config/extensions/compaction-policy.ts`: **40%** of the window for models ≥500K context (1M-context 9router → ~400K tokens), **75%** below that (`openai-codex` 272K → ~204K, `gpt-5.3-codex-spark` 128K → ~96K). The built-in trigger `contextTokens > contextWindow - reserveTokens` stays on as a backstop: `9router/ocg/deepseek-v4.1-flash` gets a per-model `reserveTokens: 64000` (backstop ~936K), everything else keeps the global `16384`. `reserveTokens` also caps the summary length at `min(0.8 × reserve, model.maxTokens)`.
 
 ---

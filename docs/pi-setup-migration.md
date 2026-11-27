@@ -1,6 +1,6 @@
 # Hướng dẫn migrate setup `pi` sang máy khác
 
-> Cập nhật: **2026-10-07** · pi `1.3.0` · Node `v24`
+> Cập nhật: **2026-11-28** · pi `1.7.0` · Node `v24`
 > Repo: `pi-setup` — công cụ + snapshot setup, dùng để dựng lại nguyên bộ extension `pi` trên máy khác.
 
 ---
@@ -10,13 +10,13 @@
 **Máy mới:**
 
 ```bash
-npm i -g @earendil-works/pi-coding-agent@1.3.0   # cài pi trước (đúng version)
+npm i -g @earendil-works/pi-coding-agent@1.7.0   # cài pi trước (đúng version)
 git clone https://github.com/hvantoan/pi-setup.git
 cd pi-setup
 ./scripts/pi-setup-restore.sh --install --verify
 ```
 
-Rồi `export NINEROUTER_API_KEY=...` (key của 9router) — **xong**, pi tự cài đủ 20 extensions. Provider built-in khác thì `/login`.
+Rồi `export NINEROUTER_API_KEY=...` (key của 9router) — **xong**, pi tự cài đủ 22 extensions. Provider built-in khác thì `/login`.
 
 **Không cần** copy thư mục `npm/` (244 MB cache) hay `auth.json` (secret).
 
@@ -112,15 +112,15 @@ git add -A && git commit -m "chore(setup): refresh pi config snapshot" && git pu
 
 ```bash
 nvm install 24 && nvm use 24                        # pi cài global theo từng Node version
-npm i -g @earendil-works/pi-coding-agent@1.3.0
-pi --version                                        # phải ra 1.3.0
+npm i -g @earendil-works/pi-coding-agent@1.7.0
+pi --version                                        # phải ra 1.7.0
 ```
 
 ```bash
 # Windows (Git Bash) — thường dùng fnm thay nvm
 fnm install 24 && fnm use 24
-npm i -g @earendil-works/pi-coding-agent@1.3.0
-pi --version                                        # phải ra 1.3.0
+npm i -g @earendil-works/pi-coding-agent@1.7.0
+pi --version                                        # phải ra 1.7.0
 ```
 
 > pi cài **theo từng Node version** của `nvm`/`fnm`. Nếu sau này `nvm use` / `fnm use` sang version khác mà không thấy lệnh `pi`, đó là lý do — cài lại global cho version đó.
@@ -142,7 +142,7 @@ Script sẽ:
 
 1. Snapshot `settings.json` hiện có thành `settings.json.bak.<YYYYmmdd-HHMMSS>` (nếu đã tồn tại),
 2. Copy 4 mục setup vào `~/.pi/agent`,
-3. Chạy pi headless 1 lần → pi tự cài 20 extension (~150–220 s; **88 s** trên Windows + Git Bash),
+3. Chạy pi headless 1 lần → pi tự cài 22 extension (~150–220 s; **84 s** trên Linux, **88 s** trên Windows + Git Bash),
 4. Verify số extension khớp với `settings.json`.
 
 ## Bước 3 — login lại provider
@@ -191,6 +191,7 @@ Script là **bash** → trên Windows chạy trong **Git Bash** (hoặc WSL). Po
 | **Font terminal** | `iconMode: "nerd"` cần **Nerd Font bản Mono**. Dùng JetBrains Mono **gốc** (bản trong `fonts/`) → icon vỡ thành ◆/✦/`?` vì thiếu **11/11** codepoint PUA. Sửa: trỏ terminal vào `DankMono Nerd Font Mono` (hoặc Nerd Font khác), hoặc đổi `iconMode` sang `emoji`/`text` |
 
 Số đo thật trên **Windows 11 + Git Bash (MSYS2, bash 5.3)**: restore `20/20`, cài **88 s**, module dirs `0 → 203`.
+Số đo mới nhất trên **Linux** (pi `1.7.0`, 22 package): restore `22/22`, cài **84 s**, module dirs `0 → 240`.
 
 ---
 
@@ -566,7 +567,7 @@ Config ngoài config dir được mang theo bằng `EXTERNAL_CONFIGS` + manifest
 `scripts/pi-setup-backup.sh --config-dir config` đọc `config/.pi-setup-exclude` (mỗi dòng 1 glob, `#` = comment) và xoá mọi file khớp sau khi mirror. Nhờ vậy chạy backup lại cũng **không** tự thêm `orca-*`/`agentkit-*` trở lại repo:
 
 ```
-loại trừ: 95 file khớp .pi-setup-exclude (extensions/orca-*.ts extensions/agentkit-* extensions/herdr-*.ts advisor-outcomes.jsonl advisor-outcomes-salt extensions/*.bak* models.json mcp.json)   # đo 2026-10-07
+loại trừ: 1900 file khớp .pi-setup-exclude (extensions/orca-*.ts extensions/intec-orca-mailbox* extensions/agentkit-* extensions/herdr-*.ts advisor-outcomes.jsonl advisor-outcomes-salt extensions/*.bak* models.json mcp.json skills/ak-* memory/*)   # đo 2026-11-28
 ```
 
 Ngoài 3 nhóm file do công cụ khác sinh (`orca-*`, `agentkit-*`, `herdr-*` — mỗi thứ tự cài lại trên máy mới) còn loại state của `pi-advisor-flow` (`advisor-outcomes.jsonl`, `advisor-outcomes-salt`) và:
@@ -587,11 +588,11 @@ Ngoài 3 nhóm file do công cụ khác sinh (`orca-*`, `agentkit-*`, `herdr-*` 
 
 ## Checklist
 
-- [ ] Máy mới: Node đúng version (`nvm` — hoặc `fnm` trên Windows) → `npm i -g @earendil-works/pi-coding-agent@1.3.0`
+- [ ] Máy mới: Node đúng version (`nvm` — hoặc `fnm` trên Windows) → `npm i -g @earendil-works/pi-coding-agent@1.7.0`
 - [ ] **Windows:** đang ở trong **Git Bash** (không PowerShell/cmd)
 - [ ] `git clone https://github.com/hvantoan/pi-setup.git`
 - [ ] `./scripts/pi-setup-restore.sh --from-config config --scratch --install --verify` (thử an toàn)
-- [ ] `./scripts/pi-setup-restore.sh --install --verify` → phải ra `20/20 extension khớp`
+- [ ] `./scripts/pi-setup-restore.sh --install --verify` → phải ra `22/22 extension khớp`
 - [ ] **Windows/font:** terminal đã dùng **Nerd Font** (bản Mono) hoặc `iconMode` đã đổi sang `emoji`/`text` — nếu không, icon statusline sẽ vỡ
 - [ ] Tạo lại `~/.pi/agent/models.json` (không nằm trong snapshot: bản live chứa key literal) với `contextWindow: 1000000` / `maxTokens: 64000`
 - [ ] `export NINEROUTER_API_KEY=...` (hoặc lưu vào shell rc) rồi `pi auth check --provider 9router` → `ready`
